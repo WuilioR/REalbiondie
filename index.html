@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlbionDie – Servidor de Minecraft</title>
+  <meta name="description" content="Únete al servidor de Minecraft AlbionDie. Copia la IP, descarga el modpack y explora todos los mods disponibles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========== PARTICLES CANVAS ========== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="pixel-diamond">◆</span>
+      <span class="nav-title">AlbionDie</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#ip">Conectar</a></li>
+      <li><a href="#mods">Mods</a></li>
+      <li><a href="#descargar">Descargar</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menú">☰</button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <div class="hero-sky"></div>
+      <div class="hero-clouds">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="cloud c3"></div>
+      </div>
+      <div class="hero-terrain"></div>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">⚔ Servidor de Aventura y Exploración ⚔</div>
+      <h1 class="hero-title">
+        <span class="title-line1">ALBION</span>
+        <span class="title-line2">DIE</span>
+      </h1>
+      <p class="hero-subtitle">Un mundo de mazmorras, magia y supervivencia épica.<br>¡Únete a la aventura hoy!</p>
+
+      <div class="hero-actions">
+        <a href="#ip" class="btn btn-primary">
+          <span class="btn-icon">🎮</span> Conectar al Servidor
+        </a>
+        <a href="#descargar" class="btn btn-secondary">
+          <span class="btn-icon">📦</span> Descargar Modpack
+        </a>
+      </div>
+
+      <!-- Floating stats -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-icon">⚔</span>
+          <span class="stat-value">28</span>
+          <span class="stat-label">Mods</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-icon">🌍</span>
+          <span class="stat-value">1.21.1</span>
+          <span class="stat-label">Versión</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-icon">🧵</span>
+          <span class="stat-value">Fabric</span>
+          <span class="stat-label">Loader</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>▼</span>
+    </div>
+  </section>
+
+  <!-- ========== IP SECTION ========== -->
+  <section class="ip-section" id="ip">
+    <div class="section-header">
+      <div class="section-icon">🌐</div>
+      <h2 class="section-title">Conectar al Servidor</h2>
+      <p class="section-subtitle">Copia la IP y pégala en Minecraft → Multijugador → Agregar servidor</p>
+    </div>
+
+    <div class="ip-card">
+      <div class="ip-card-inner">
+        <div class="ip-label">
+          <span class="ip-dot green"></span>
+          Servidor Online
+        </div>
+        <div class="ip-display">
+          <span class="ip-icon">🖥</span>
+          <span class="ip-text" id="serverIP">albiondie.holy.gg</span>
+        </div>
+        <button class="btn-copy" id="copyBtn" onclick="copyIP()">
+          <span class="copy-icon" id="copyIcon">📋</span>
+          <span id="copyText">Copiar IP</span>
+        </button>
+      </div>
+      <div class="ip-card-deco"></div>
+    </div>
+
+    <div class="connect-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-info">
+          <strong>Abre Minecraft</strong>
+          <span>Versión 1.21.1 con Fabric</span>
+        </div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-info">
+          <strong>Multijugador</strong>
+          <span>Agregar servidor</span>
+        </div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-info">
+          <strong>Pega la IP</strong>
+          <span>albiondie.holy.gg</span>
+        </div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-info">
+          <strong>¡A jugar!</strong>
+          <span>Conéctate y explora</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DOWNLOAD SECTION ========== -->
+  <section class="download-section" id="descargar">
+    <div class="download-bg-deco"></div>
+    <div class="section-header">
+      <div class="section-icon">📦</div>
+      <h2 class="section-title">Descargar Modpack</h2>
+      <p class="section-subtitle">Descarga e instala el modpack oficial para conectarte al servidor</p>
+    </div>
+
+    <div class="download-card">
+      <div class="download-card-left">
+        <div class="download-icon-big">📦</div>
+        <div class="download-info">
+          <h3 class="download-name">AlbionDie Modpack</h3>
+          <span class="download-version">Fabric 1.21.1 · 28 mods</span>
+          <div class="download-tags">
+            <span class="tag">Aventura</span>
+            <span class="tag">Mazmorras</span>
+            <span class="tag">Optimizado</span>
+          </div>
+        </div>
+      </div>
+      <a href="https://drive.google.com/file/d/1i3erPNQG7vfufE2yFwVEXa1ljiyapal7/view" target="_blank" class="btn-download" id="downloadBtn">
+        <span class="download-btn-icon">⬇</span>
+        <div class="download-btn-text">
+          <span class="download-btn-main">Descargar Modpack</span>
+          <span class="download-btn-sub">Google Drive</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="install-guide">
+      <h3 class="install-title">📖 Guía de Instalación</h3>
+      <div class="install-steps">
+        <div class="install-step">
+          <div class="install-step-icon">1️⃣</div>
+          <div class="install-step-text">
+            <strong>Instala Fabric Loader</strong>
+            <span>Descarga Fabric para Minecraft 1.21.1 desde <a href="https://fabricmc.net" target="_blank">fabricmc.net</a></span>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="install-step-icon">2️⃣</div>
+          <div class="install-step-text">
+            <strong>Descarga el Modpack</strong>
+            <span>Haz clic en el botón de arriba para descargar todos los mods</span>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="install-step-icon">3️⃣</div>
+          <div class="install-step-text">
+            <strong>Coloca los mods</strong>
+            <span>Extrae los archivos .jar en tu carpeta <code>.minecraft/mods</code></span>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="install-step-icon">4️⃣</div>
+          <div class="install-step-text">
+            <strong>¡Listo!</strong>
+            <span>Inicia Minecraft con el perfil Fabric y conéctate al servidor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MODS SECTION ========== -->
+  <section class="mods-section" id="mods">
+    <div class="section-header">
+      <div class="section-icon">⚙</div>
+      <h2 class="section-title">Mods del Servidor</h2>
+      <p class="section-subtitle">Conoce todos los mods que hacen de AlbionDie una experiencia única</p>
+    </div>
+
+    <!-- Filter buttons -->
+    <div class="mod-filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="aventura">Aventura</button>
+      <button class="filter-btn" data-filter="utilidad">Utilidad</button>
+      <button class="filter-btn" data-filter="rendimiento">Rendimiento</button>
+      <button class="filter-btn" data-filter="combate">Combate</button>
+      <button class="filter-btn" data-filter="interfaz">Interfaz</button>
+    </div>
+
+    <div class="mods-grid" id="modsGrid">
+
+      <!-- Architectury -->
+      <div class="mod-card" data-category="utilidad">
+        <div class="mod-card-header" style="--mod-color: #6c63ff;">
+          <div class="mod-icon">🏗</div>
+          <div class="mod-category-badge">Utilidad</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Architectury API</h3>
+          <p class="mod-desc">Librería base que permite que otros mods funcionen tanto en Fabric como en Forge. Esencial para la compatibilidad del modpack.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">API</span>
+            <span class="mod-tag">Librería</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Balm -->
+      <div class="mod-card" data-category="utilidad">
+        <div class="mod-card-header" style="--mod-color: #4a90d9;">
+          <div class="mod-icon">⚖</div>
+          <div class="mod-category-badge">Utilidad</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Balm</h3>
+          <p class="mod-desc">Librería de abstracción que facilita el desarrollo de mods multiplataforma. Requerida por varios mods del pack.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">API</span>
+            <span class="mod-tag">Librería</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brutal Bosses -->
+      <div class="mod-card" data-category="combate">
+        <div class="mod-card-header" style="--mod-color: #c0392b;">
+          <div class="mod-icon">👹</div>
+          <div class="mod-category-badge">Combate</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Brutal Bosses</h3>
+          <p class="mod-desc">Añade jefes épicos y brutales con mecánicas de combate avanzadas. Cada jefe tiene habilidades únicas y recompensas especiales.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Jefes</span>
+            <span class="mod-tag">Combate</span>
+            <span class="mod-tag">Recompensas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cardinal Components -->
+      <div class="mod-card" data-category="utilidad">
+        <div class="mod-card-header" style="--mod-color: #8e44ad;">
+          <div class="mod-icon">🧩</div>
+          <div class="mod-category-badge">Utilidad</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Cardinal Components API</h3>
+          <p class="mod-desc">API que permite a los mods agregar datos personalizados a entidades, mundos y jugadores. Base para muchas funcionalidades del servidor.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">API</span>
+            <span class="mod-tag">Datos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cloth Config -->
+      <div class="mod-card" data-category="interfaz">
+        <div class="mod-card-header" style="--mod-color: #27ae60;">
+          <div class="mod-icon">⚙</div>
+          <div class="mod-category-badge">Interfaz</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Cloth Config API</h3>
+          <p class="mod-desc">Proporciona pantallas de configuración elegantes para los mods. Permite ajustar opciones de mods directamente desde el menú de Minecraft.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Config</span>
+            <span class="mod-tag">UI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cupboard -->
+      <div class="mod-card" data-category="utilidad">
+        <div class="mod-card-header" style="--mod-color: #d35400;">
+          <div class="mod-icon">🗄</div>
+          <div class="mod-category-badge">Utilidad</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Cupboard</h3>
+          <p class="mod-desc">Librería de utilidades que optimiza y facilita el desarrollo de mods. Mejora el rendimiento general del modpack.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Librería</span>
+            <span class="mod-tag">Optimización</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dungeons Arise -->
+      <div class="mod-card" data-category="aventura">
+        <div class="mod-card-header" style="--mod-color: #f39c12;">
+          <div class="mod-icon">🏰</div>
+          <div class="mod-category-badge">Aventura</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">When Dungeons Arise</h3>
+          <p class="mod-desc">Genera estructuras épicas y mazmorras masivas en el mundo: castillos, torres, templos y más. Cada estructura tiene enemigos únicos y tesoros valiosos.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Mazmorras</span>
+            <span class="mod-tag">Estructuras</span>
+            <span class="mod-tag">Exploración</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dungeons Arise Seven Seas -->
+      <div class="mod-card" data-category="aventura">
+        <div class="mod-card-header" style="--mod-color: #2980b9;">
+          <div class="mod-icon">⛵</div>
+          <div class="mod-category-badge">Aventura</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Dungeons Arise: Seven Seas</h3>
+          <p class="mod-desc">Expansión marítima de Dungeons Arise. Añade barcos piratas, islas misteriosas y estructuras oceánicas llenas de peligros y riquezas.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Océano</span>
+            <span class="mod-tag">Piratas</span>
+            <span class="mod-tag">Exploración</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fabric API -->
+      <div class="mod-card" data-category="utilidad">
+        <div class="mod-card-header" style="--mod-color: #ecf0f1;">
+          <div class="mod-icon">🧵</div>
+          <div class="mod-category-badge">Utilidad</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Fabric API</h3>
+          <p class="mod-desc">La librería principal del ecosistema Fabric. Absolutamente esencial: sin ella, ningún mod de Fabric funcionaría correctamente.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Core</span>
+            <span class="mod-tag">Esencial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fabric Language Kotlin -->
+      <div class="mod-card" data-category="utilidad">
+        <div class="mod-card-header" style="--mod-color: #7f8c8d;">
+          <div class="mod-icon">🔤</div>
+          <div class="mod-category-badge">Utilidad</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Fabric Language Kotlin</h3>
+          <p class="mod-desc">Permite que los mods escritos en Kotlin funcionen en Fabric. Requerido por mods que usan el lenguaje de programación Kotlin.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Kotlin</span>
+            <span class="mod-tag">Librería</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FTB Library -->
+      <div class="mod-card" data-category="utilidad">
+        <div class="mod-card-header" style="--mod-color: #e74c3c;">
+          <div class="mod-icon">📚</div>
+          <div class="mod-category-badge">Utilidad</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">FTB Library</h3>
+          <p class="mod-desc">Librería del equipo FTB que proporciona herramientas y utilidades compartidas para sus mods. Base necesaria para otros mods FTB.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">FTB</span>
+            <span class="mod-tag">Librería</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fzzy Config -->
+      <div class="mod-card" data-category="interfaz">
+        <div class="mod-card-header" style="--mod-color: #1abc9c;">
+          <div class="mod-icon">🔧</div>
+          <div class="mod-category-badge">Interfaz</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Fzzy Config</h3>
+          <p class="mod-desc">Sistema de configuración avanzado para mods de Fabric. Proporciona una interfaz moderna y fácil de usar para ajustar configuraciones.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Config</span>
+            <span class="mod-tag">UI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HMI -->
+      <div class="mod-card" data-category="interfaz">
+        <div class="mod-card-header" style="--mod-color: #3498db;">
+          <div class="mod-icon">🖥</div>
+          <div class="mod-category-badge">Interfaz</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">HMI (HUD & Menu Improvements)</h3>
+          <p class="mod-desc">Mejora la interfaz de usuario de Minecraft con un HUD más limpio y menús mejorados. Hace la experiencia más intuitiva y visual.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">HUD</span>
+            <span class="mod-tag">UI</span>
+            <span class="mod-tag">Menús</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incendium -->
+      <div class="mod-card" data-category="aventura">
+        <div class="mod-card-header" style="--mod-color: #e67e22;">
+          <div class="mod-icon">🔥</div>
+          <div class="mod-category-badge">Aventura</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Incendium</h3>
+          <p class="mod-desc">Renueva completamente el Nether con nuevos biomas, estructuras, criaturas y objetos. El inframundo nunca fue tan peligroso y fascinante.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Nether</span>
+            <span class="mod-tag">Biomas</span>
+            <span class="mod-tag">Exploración</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory HUD -->
+      <div class="mod-card" data-category="interfaz">
+        <div class="mod-card-header" style="--mod-color: #9b59b6;">
+          <div class="mod-icon">🎒</div>
+          <div class="mod-category-badge">Interfaz</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Inventory HUD+</h3>
+          <p class="mod-desc">Muestra tu inventario, armadura y efectos de pociones directamente en la pantalla de juego. Nunca más abras el inventario para revisar tus items.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">HUD</span>
+            <span class="mod-tag">Inventario</span>
+            <span class="mod-tag">QoL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iris Shaders -->
+      <div class="mod-card" data-category="rendimiento">
+        <div class="mod-card-header" style="--mod-color: #00bcd4;">
+          <div class="mod-icon">🌈</div>
+          <div class="mod-category-badge">Rendimiento</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Iris Shaders</h3>
+          <p class="mod-desc">Soporte para shaders en Fabric compatible con OptiFine. Transforma los gráficos de Minecraft con sombras realistas, reflejos en el agua y efectos de luz espectaculares.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Shaders</span>
+            <span class="mod-tag">Gráficos</span>
+            <span class="mod-tag">Visual</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jade -->
+      <div class="mod-card" data-category="interfaz">
+        <div class="mod-card-header" style="--mod-color: #2ecc71;">
+          <div class="mod-icon">🔍</div>
+          <div class="mod-category-badge">Interfaz</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Jade 🔍</h3>
+          <p class="mod-desc">Muestra información detallada sobre bloques y entidades al mirarlos. Nombre, propiedades, contenido de cofres y más, todo en un tooltip elegante.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Info</span>
+            <span class="mod-tag">Tooltip</span>
+            <span class="mod-tag">QoL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JEI -->
+      <div class="mod-card" data-category="interfaz">
+        <div class="mod-card-header" style="--mod-color: #f1c40f;">
+          <div class="mod-icon">📖</div>
+          <div class="mod-category-badge">Interfaz</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Just Enough Items (JEI)</h3>
+          <p class="mod-desc">El mod de recetas más popular. Busca cualquier item y descubre cómo craftear o conseguirlo. Indispensable para explorar los nuevos items de los mods.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Recetas</span>
+            <span class="mod-tag">Crafting</span>
+            <span class="mod-tag">Esencial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JourneyMap -->
+      <div class="mod-card" data-category="aventura">
+        <div class="mod-card-header" style="--mod-color: #16a085;">
+          <div class="mod-icon">🗺</div>
+          <div class="mod-category-badge">Aventura</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">JourneyMap</h3>
+          <p class="mod-desc">Mapa en tiempo real que se actualiza mientras exploras. Muestra tu posición, waypoints personalizados, mobs cercanos y permite ver el mapa en el navegador.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Mapa</span>
+            <span class="mod-tag">Waypoints</span>
+            <span class="mod-tag">Exploración</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lootr -->
+      <div class="mod-card" data-category="aventura">
+        <div class="mod-card-header" style="--mod-color: #d4ac0d;">
+          <div class="mod-icon">💰</div>
+          <div class="mod-category-badge">Aventura</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Lootr</h3>
+          <p class="mod-desc">Hace que los cofres de loot sean únicos para cada jugador. Todos pueden saquear el mismo cofre sin competir. Perfecto para servidores multijugador.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Loot</span>
+            <span class="mod-tag">Multijugador</span>
+            <span class="mod-tag">Cofres</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mod Menu -->
+      <div class="mod-card" data-category="interfaz">
+        <div class="mod-card-header" style="--mod-color: #7f8c8d;">
+          <div class="mod-icon">📋</div>
+          <div class="mod-category-badge">Interfaz</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Mod Menu</h3>
+          <p class="mod-desc">Agrega un menú de mods al menú principal de Minecraft. Permite ver todos los mods instalados, sus versiones y acceder a sus configuraciones.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Menú</span>
+            <span class="mod-tag">Gestión</span>
+            <span class="mod-tag">UI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simply Swords -->
+      <div class="mod-card" data-category="combate">
+        <div class="mod-card-header" style="--mod-color: #c0392b;">
+          <div class="mod-icon">⚔</div>
+          <div class="mod-category-badge">Combate</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Simply Swords</h3>
+          <p class="mod-desc">Añade una gran variedad de nuevas armas: espadas largas, hachas de guerra, lanzas, dagas y más. Cada arma tiene estadísticas y habilidades únicas de combate.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Armas</span>
+            <span class="mod-tag">Espadas</span>
+            <span class="mod-tag">Combate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sodium -->
+      <div class="mod-card" data-category="rendimiento">
+        <div class="mod-card-header" style="--mod-color: #f39c12;">
+          <div class="mod-icon">⚡</div>
+          <div class="mod-category-badge">Rendimiento</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Sodium</h3>
+          <p class="mod-desc">El mod de optimización más potente para Fabric. Mejora drásticamente los FPS reescribiendo el motor de renderizado. Hasta 3x más rendimiento que Vanilla.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">FPS</span>
+            <span class="mod-tag">Optimización</span>
+            <span class="mod-tag">Esencial</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Traveler's Backpack -->
+      <div class="mod-card" data-category="aventura">
+        <div class="mod-card-header" style="--mod-color: #8d6e63;">
+          <div class="mod-icon">🎒</div>
+          <div class="mod-category-badge">Aventura</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Traveler's Backpack</h3>
+          <p class="mod-desc">Añade mochilas equipables con gran capacidad de almacenamiento. Incluye tanques de fluidos integrados y herramientas especiales. Ideal para exploradores.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Mochila</span>
+            <span class="mod-tag">Almacenamiento</span>
+            <span class="mod-tag">Exploración</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice Chat -->
+      <div class="mod-card" data-category="utilidad">
+        <div class="mod-card-header" style="--mod-color: #27ae60;">
+          <div class="mod-icon">🎙</div>
+          <div class="mod-category-badge">Utilidad</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Simple Voice Chat</h3>
+          <p class="mod-desc">Chat de voz por proximidad integrado en Minecraft. Habla con otros jugadores cercanos sin salir del juego. Soporta canales de grupo y modo susurro.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Voz</span>
+            <span class="mod-tag">Proximidad</span>
+            <span class="mod-tag">Social</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waystones -->
+      <div class="mod-card" data-category="aventura">
+        <div class="mod-card-header" style="--mod-color: #9b59b6;">
+          <div class="mod-icon">🗿</div>
+          <div class="mod-category-badge">Aventura</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">Waystones</h3>
+          <p class="mod-desc">Añade piedras de teletransporte que aparecen en aldeas y que puedes construir. Viaja instantáneamente entre puntos del mapa sin necesidad de caminar largas distancias.</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Teletransporte</span>
+            <span class="mod-tag">Viaje</span>
+            <span class="mod-tag">QoL</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- You're in Grave Danger -->
+      <div class="mod-card" data-category="aventura">
+        <div class="mod-card-header" style="--mod-color: #2c3e50;">
+          <div class="mod-icon">⚰</div>
+          <div class="mod-category-badge">Aventura</div>
+        </div>
+        <div class="mod-card-body">
+          <h3 class="mod-name">You're in Grave Danger</h3>
+          <p class="mod-desc">Al morir, tus items se guardan en una tumba en el lugar de tu muerte. Nunca más pierdas tu equipo por caer en lava o al vacío. ¡Recupera todo volviendo a tu tumba!</p>
+          <div class="mod-tags">
+            <span class="mod-tag">Tumba</span>
+            <span class="mod-tag">Items</span>
+            <span class="mod-tag">QoL</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="pixel-diamond large">◆</span>
+        <span class="footer-title">AlbionDie</span>
+      </div>
+      <p class="footer-desc">Servidor de Minecraft con mods · Fabric 1.21.1</p>
+      <div class="footer-ip">
+        <span>IP: </span>
+        <strong>albiondie.holy.gg</strong>
+      </div>
+      <div class="footer-bottom">
+        <span>Hecho con ❤ para la comunidad · 2026</span>
+      </div>
+    </div>
+    <div class="footer-creeper">
+      <div class="creeper-face">
+        <div class="creeper-eyes">
+          <div class="creeper-eye"></div>
+          <div class="creeper-eye"></div>
+        </div>
+        <div class="creeper-mouth">
+          <div class="creeper-mouth-row">
+            <div class="cm-block dark"></div>
+            <div class="cm-block"></div>
+            <div class="cm-block dark"></div>
+          </div>
+          <div class="creeper-mouth-row">
+            <div class="cm-block"></div>
+            <div class="cm-block dark"></div>
+            <div class="cm-block"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <span class="toast-icon">✅</span>
+    <span id="toastMsg">¡IP copiada al portapapeles!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
